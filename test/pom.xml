@@ -17,6 +17,10 @@
         <plugins>com.atlassian.jira.tests:jira-testkit-plugin:${testkit.version}</plugins>
         <jira.jvm.args>-Xms512m -Xmx1024m</jira.jvm.args>
         <enforcer.skip>true</enforcer.skip>
+
+        <!-- Settings this var while not having the <containerId> set in the AMPS plugin, will make AMPS use the Tomcat version Jira uses. -->
+        <!-- For details visit go/amps-autocontainer-->
+        <amps.product.specific.cargo.container>tomcat9x</amps.product.specific.cargo.container>
     </properties>
 
     <dependencies>
@@ -135,7 +139,6 @@
                 <configuration>
                     <productVersion>${jira.version}</productVersion>
                     <productDataVersion>${jira.data.version}</productDataVersion>
-                    <containerId>tomcat9x</containerId>
                     <jvmArgs>${jira.jvm.args}</jvmArgs>
                     <enableFastdev>false</enableFastdev>
                 </configuration>
