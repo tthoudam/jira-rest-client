@@ -17,6 +17,7 @@
         <plugins>com.atlassian.jira.tests:jira-testkit-plugin:${testkit.version}</plugins>
         <jira.jvm.args>-Xms512m -Xmx1024m</jira.jvm.args>
         <enforcer.skip>true</enforcer.skip>
+        <jira.container.logFile/>
 
         <!-- Settings this var while not having the <containerId> set in the AMPS plugin, will make AMPS use the Tomcat version Jira uses. -->
         <!-- For details visit go/amps-autocontainer-->
@@ -141,6 +142,7 @@
                     <productDataVersion>${jira.data.version}</productDataVersion>
                     <jvmArgs>${jira.jvm.args}</jvmArgs>
                     <enableFastdev>false</enableFastdev>
+                    <output>${jira.container.logFile}</output>
                 </configuration>
                 <executions>
                     <execution>
