@@ -28,6 +28,7 @@ import com.atlassian.jira.rest.client.api.SearchRestClient;
 import com.atlassian.jira.rest.client.api.SessionRestClient;
 import com.atlassian.jira.rest.client.api.UserRestClient;
 import com.atlassian.jira.rest.client.api.VersionRestClient;
+import com.atlassian.jira.rest.client.api.domain.util.UriUtil;
 
 import javax.ws.rs.core.UriBuilder;
 import java.io.IOException;
@@ -65,7 +66,7 @@ public class AsynchronousJiraRestClient implements JiraRestClient {
         groupRestClient  = new AsynchronousGroupRestClient(baseUri, httpClient);
         projectRestClient = new AsynchronousProjectRestClient(baseUri, httpClient);
         componentRestClient = new AsynchronousComponentRestClient(baseUri, httpClient);
-        searchRestClient = new AsynchronousSearchRestClient(baseUri, httpClient);
+        searchRestClient = UriUtil.isURICloud(serverUri)? new AsynchronousCloudSearchRestClient(baseUri, httpClient):new AsynchronousSearchRestClient(baseUri, httpClient);
         versionRestClient = new AsynchronousVersionRestClient(baseUri, httpClient);
         projectRolesRestClient = new AsynchronousProjectRolesRestClient(serverUri, httpClient);
         myPermissionsRestClient = new AsynchronousMyPermissionsRestClient(baseUri, httpClient);

@@ -59,7 +59,41 @@ public interface SearchRestClient {
      * @return issues matching given JQL query
      * @throws RestClientException in case of problems (connectivity, malformed messages, invalid JQL query, etc.)
      */
-    Promise<SearchResult> searchJql(@Nullable String jql, @Nullable Integer maxResults, @Nullable Integer startAt, @Nullable Set<String> fields);
+    public Promise<SearchResult> searchJql(@Nullable String jql, @Nullable Integer maxResults, @Nullable Integer startAt, @Nullable Set<String> fields);
+
+    /**
+     * Performs a JQL search using the SearchResultV2 format and returns issues matching the query.
+     * The search results will be based on the provided JQL query.
+     *
+     * @param jql a valid JQL query (will be properly encoded by JIRA client). Restricted JQL characters (like '/') must
+     *            be properly escaped. All issues match the null or empty JQL.
+     * @return issues matching the given JQL query in the SearchResultV2 format.
+     * @throws RestClientException in case of problems (connectivity, malformed messages, invalid JQL query, etc.)
+     */
+    public Promise<SearchResult> enhancedSearchJql(@Nullable String jql);
+
+    /**
+     * Performs a JQL search using the SearchResultV2 format and returns issues matching the query.
+     * This method allows for more control over the search results by specifying the maximum number
+     * of results, pagination, included fields, and issue reconciliation.
+     *
+     * @param jql              a valid JQL query (will be properly encoded by the JIRA client). Restricted JQL characters
+     *                         (like '/') must be properly escaped. All issues match the null or empty JQL.
+     * @param maxResults       maximum number of results for this search. If null is given, the default maxResults configured
+     *                         in JIRA is used.
+     * @param nextPageToken    a token representing the next page of results to be fetched. Useful for paginated results.
+     *                         If null is provided, results will start from the beginning.
+     * @param fields           set of fields which should be retrieved. You can specify *all for all fields
+     *                         or *navigable which will cause to include only navigable fields in the result.
+         *                     To ignore the specific field you can use "-" before the field's name.
+         *                     Note that the following fields: summary, issuetype, created, updated, project and status are
+         *                     required. These fields are included in *all and *navigable.
+     * @param reconcileIssues  a set of issue IDs to reconcile with the search results. If null, no reconciliation is performed.
+     * @return issues matching the given JQL query in the SearchResultV2 format.
+     * @throws RestClientException in case of problems (connectivity issues, malformed messages, invalid JQL query, etc.)
+     */
+
+    Promise<SearchResult> enhancedSearchJql(@Nullable String jql, @Nullable Integer maxResults, @Nullable String nextPageToken, @Nullable Set<String> fields, @Nullable Set<Integer> reconcileIssues);
 
     /**
      * Retrieves list of your favourite filters.

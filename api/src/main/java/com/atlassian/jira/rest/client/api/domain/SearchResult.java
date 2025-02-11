@@ -16,8 +16,7 @@
 
 package com.atlassian.jira.rest.client.api.domain;
 
-import com.google.common.base.MoreObjects;
-import com.google.common.base.Objects;
+import java.util.Objects;
 
 /**
  * Represents search results - links to issues matching given filter (JQL query) with basic
@@ -26,9 +25,16 @@ import com.google.common.base.Objects;
  * @since v0.2
  */
 public class SearchResult {
-    private final int startIndex;
-    private final int maxResults;
-    private final int total;
+
+    @Deprecated
+    private int startIndex;
+    @Deprecated
+    private int total;
+    @Deprecated
+    private int maxResults;
+
+    private String nextPageToken;
+
     private final Iterable<Issue> issues;
 
     public SearchResult(int startIndex, int maxResults, int total, Iterable<Issue> issues) {
@@ -36,6 +42,11 @@ public class SearchResult {
         this.maxResults = maxResults;
         this.total = total;
         this.issues = issues;
+    }
+
+    public SearchResult(Iterable<Issue> issues, String nextPageToken) {
+        this.issues = issues;
+        this.nextPageToken = nextPageToken;
     }
 
     /**
@@ -65,31 +76,30 @@ public class SearchResult {
         return issues;
     }
 
-    @Override
-    public String toString() {
-        return MoreObjects.toStringHelper(this).
-                add("startIndex", startIndex).
-                add("maxResults", maxResults).
-                add("total", total).
-                add("issues", issues).
-                toString();
+    public String getNextPageToken() {
+        return nextPageToken;
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (obj instanceof SearchResult) {
-            SearchResult that = (SearchResult) obj;
-            return Objects.equal(this.startIndex, that.startIndex)
-                    && Objects.equal(this.maxResults, that.maxResults)
-                    && Objects.equal(this.total, that.total)
-                    && Objects.equal(this.issues, that.issues);
-        }
-        return false;
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        SearchResult that = (SearchResult) o;
+        return startIndex == that.startIndex && total == that.total && maxResults == that.maxResults && Objects.equals(nextPageToken, that.nextPageToken) && Objects.equals(issues, that.issues);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(startIndex, maxResults, total, issues);
+        return Objects.hash(startIndex, total, maxResults, nextPageToken, issues);
     }
 
+    @Override
+    public String toString() {
+        return "SearchResult{" +
+                "startIndex=" + startIndex +
+                ", total=" + total +
+                ", maxResults=" + maxResults +
+                ", nextPageToken='" + nextPageToken + '\'' +
+                ", issues=" + issues +
+                '}';
+    }
 }
