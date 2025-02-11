@@ -32,9 +32,7 @@ public class SearchResult {
     private int total;
     @Deprecated
     private int maxResults;
-
     private String nextPageToken;
-
     private final Iterable<Issue> issues;
 
     public SearchResult(int startIndex, int maxResults, int total, Iterable<Issue> issues) {

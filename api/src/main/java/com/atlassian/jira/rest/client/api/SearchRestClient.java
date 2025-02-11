@@ -59,7 +59,7 @@ public interface SearchRestClient {
      * @return issues matching given JQL query
      * @throws RestClientException in case of problems (connectivity, malformed messages, invalid JQL query, etc.)
      */
-    public Promise<SearchResult> searchJql(@Nullable String jql, @Nullable Integer maxResults, @Nullable Integer startAt, @Nullable Set<String> fields);
+    Promise<SearchResult> searchJql(@Nullable String jql, @Nullable Integer maxResults, @Nullable Integer startAt, @Nullable Set<String> fields);
 
     /**
      * Performs a JQL search using the SearchResultV2 format and returns issues matching the query.
@@ -70,7 +70,7 @@ public interface SearchRestClient {
      * @return issues matching the given JQL query in the SearchResultV2 format.
      * @throws RestClientException in case of problems (connectivity, malformed messages, invalid JQL query, etc.)
      */
-    public Promise<SearchResult> enhancedSearchJql(@Nullable String jql);
+    Promise<SearchResult> enhancedSearchJql(@Nullable String jql);
 
     /**
      * Performs a JQL search using the SearchResultV2 format and returns issues matching the query.
