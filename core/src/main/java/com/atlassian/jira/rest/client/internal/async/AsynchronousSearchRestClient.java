@@ -21,6 +21,7 @@ import com.atlassian.jira.rest.client.api.RestClientException;
 import com.atlassian.jira.rest.client.api.SearchRestClient;
 import com.atlassian.jira.rest.client.api.domain.Filter;
 import com.atlassian.jira.rest.client.api.domain.SearchResult;
+import com.atlassian.jira.rest.client.api.domain.TotalCount;
 import com.atlassian.jira.rest.client.internal.json.FilterJsonParser;
 import com.atlassian.jira.rest.client.internal.json.GenericJsonArrayParser;
 import com.atlassian.jira.rest.client.internal.json.SearchResultJsonParser;
@@ -105,6 +106,11 @@ public class AsynchronousSearchRestClient extends AbstractAsynchronousRestClient
         throw new UnsupportedOperationException("This search API is not supported in DC. Please use searchJql for DC");
     }
 
+    @Override
+    public Promise<TotalCount> totalCount(String jql) {
+        throw new UnsupportedOperationException("This search API is not supported in DC.");
+    }
+
 
     protected Promise<SearchResult> searchJqlImplGet(@Nullable Integer maxResults, @Nullable Integer startAt, Iterable<String> expandosValues, String jql, @Nullable Set<String> fields) {
         final UriBuilder uriBuilder = UriBuilder.fromUri(searchUri)
@@ -116,7 +122,6 @@ public class AsynchronousSearchRestClient extends AbstractAsynchronousRestClient
         }
         addOptionalQueryParam(uriBuilder, MAX_RESULTS_ATTRIBUTE, maxResults);
         addOptionalQueryParam(uriBuilder, START_AT_ATTRIBUTE, startAt);
-
         return getAndParse(uriBuilder.build(), searchResultJsonParser);
     }
 

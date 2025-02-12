@@ -23,10 +23,7 @@ import com.atlassian.httpclient.api.ResponsePromise;
 import com.atlassian.httpclient.api.ResponseTransformation;
 import com.atlassian.jira.rest.client.api.RestClientException;
 import com.atlassian.jira.rest.client.api.domain.util.ErrorCollection;
-import com.atlassian.jira.rest.client.internal.json.JsonArrayParser;
-import com.atlassian.jira.rest.client.internal.json.JsonObjectParser;
-import com.atlassian.jira.rest.client.internal.json.JsonParseUtil;
-import com.atlassian.jira.rest.client.internal.json.JsonParser;
+import com.atlassian.jira.rest.client.internal.json.*;
 import com.atlassian.jira.rest.client.internal.json.gen.JsonGenerator;
 import com.google.common.collect.ImmutableList;
 import io.atlassian.util.concurrent.Promise;
@@ -44,6 +41,7 @@ import java.nio.charset.Charset;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 
 /**
@@ -56,6 +54,8 @@ public abstract class AbstractAsynchronousRestClient {
     private static final String JSON_CONTENT_TYPE = "application/json";
 
     private final HttpClient client;
+
+    private static final Set<String> DEPRECATION_HEADERS = Set.of("Deprecation", "Sunset");
 
     protected AbstractAsynchronousRestClient(HttpClient client) {
         this.client = client;
@@ -144,12 +144,21 @@ public abstract class AbstractAsynchronousRestClient {
             @Override
             public T handle(Response response) throws JSONException, IOException {
                 final String body = response.getEntity();
+                handleDeprecatedHeaders(parser,response.getHeaders());
                 return (T) (parser instanceof JsonObjectParser ?
                         ((JsonObjectParser) parser).parse(new JSONObject(body)) :
                         ((JsonArrayParser) parser).parse(new JSONArray(body)));
             }
         };
         return callAndParse(responsePromise, responseHandler);
+    }
+
+    private void handleDeprecatedHeaders(JsonParser<?, ?> parser, Map<String, String> headers) {
+        if (parser instanceof SearchResultJsonParser) {
+            if (headers.keySet().stream().anyMatch(DEPRECATION_HEADERS::contains)) {
+                throw new IllegalStateException("You're using the Data Center (DC) version of the client. To use the Cloud version, instantiate AsynchronousJiraRestClient with `isCloudVersion = true`.");
+            }
+        }
     }
 
     protected final Promise<Void> call(final ResponsePromise responsePromise) {

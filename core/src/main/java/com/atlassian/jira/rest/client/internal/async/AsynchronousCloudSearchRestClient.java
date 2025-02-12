@@ -2,7 +2,9 @@ package com.atlassian.jira.rest.client.internal.async;
 
 import com.atlassian.jira.rest.client.api.RestClientException;
 import com.atlassian.jira.rest.client.api.domain.SearchResult;
+import com.atlassian.jira.rest.client.api.domain.TotalCount;
 import com.atlassian.jira.rest.client.internal.json.EnhancedSearchResultJsonParser;
+import com.atlassian.jira.rest.client.internal.json.TotalCountJsonParser;
 import io.atlassian.util.concurrent.Promise;
 import org.apache.commons.lang3.StringUtils;
 import org.codehaus.jettison.json.JSONException;
@@ -18,15 +20,18 @@ import static com.atlassian.jira.rest.client.api.IssueRestClient.Expandos.SCHEMA
 
 public class AsynchronousCloudSearchRestClient extends AsynchronousSearchRestClient {
     private static final String SEARCH_URI_PREFIX = "search/jql";
+    private static final String APPROXIMATE_COUNT_URI_PREFIX = "search/approximate-count";
     private static final String NEXT_PAGE_TOKEN_ATTRIBUTE = "nextPageToken";
     private static final String RECONCILE_ISSUES_ATTRIBUTE = "reconcileIssues";
     private static final String EXPAND = String.join(",", SCHEMA.getValue(), NAMES.getValue());
     private static final Set<String> DEFAULT_FIELDS = Set.of("*navigable");
     private final EnhancedSearchResultJsonParser searchResultJsonParser = new EnhancedSearchResultJsonParser();
-    private final URI searchUri;
+    private final TotalCountJsonParser totalCountJsonParser = new TotalCountJsonParser();
+    private final URI searchUri,totalCountUri;
 
     public AsynchronousCloudSearchRestClient(URI baseUri, DisposableHttpClient httpClient) {
         super(baseUri, httpClient);
+        this.totalCountUri = UriBuilder.fromUri(baseUri).path(APPROXIMATE_COUNT_URI_PREFIX).build();
         this.searchUri = UriBuilder.fromUri(baseUri).path(SEARCH_URI_PREFIX).build();
     }
 
@@ -50,13 +55,23 @@ public class AsynchronousCloudSearchRestClient extends AsynchronousSearchRestCli
     @Override
     public Promise<SearchResult> enhancedSearchJql(@Nullable String jql, @Nullable Integer maxResults, @Nullable String nextPageToken,
                                                            @Nullable Set<String> fields, @Nullable Set<Integer> reconcileIssues) {
-
         final String notNullJql = StringUtils.defaultString(jql);
         if (notNullJql.length() > MAX_JQL_LENGTH_FOR_HTTP_GET) {
             return enhancedSearchJqlImplPost(jql, maxResults, nextPageToken, fields, reconcileIssues);
         } else {
             return enhancedSearchJqlImplGet(jql, maxResults, nextPageToken, fields, reconcileIssues);
         }
+    }
+
+    @Override
+    public Promise<TotalCount> totalCount(String jql) {
+        final JSONObject postEntity = new JSONObject();
+        try {
+            postEntity.put(JQL_ATTRIBUTE, jql);
+        } catch (JSONException e) {
+            throw new RestClientException(e);
+        }
+        return postAndParse(totalCountUri, postEntity, totalCountJsonParser);
     }
 
     private Promise<SearchResult> enhancedSearchJqlImplGet(@Nullable String jql, @Nullable Integer maxResults, @Nullable String nextPageToken, Set<String> fields, @Nullable Set<Integer> reconcileIssues) {
