@@ -21,6 +21,7 @@ import com.atlassian.jira.rest.client.api.RestClientException;
 import com.atlassian.jira.rest.client.api.SearchRestClient;
 import com.atlassian.jira.rest.client.api.domain.Filter;
 import com.atlassian.jira.rest.client.api.domain.SearchResult;
+import com.atlassian.jira.rest.client.api.domain.TotalCount;
 import com.atlassian.jira.rest.client.internal.json.FilterJsonParser;
 import com.atlassian.jira.rest.client.internal.json.GenericJsonArrayParser;
 import com.atlassian.jira.rest.client.internal.json.SearchResultJsonParser;
@@ -56,14 +57,14 @@ public class AsynchronousSearchRestClient extends AbstractAsynchronousRestClient
     };
 
     private static final String START_AT_ATTRIBUTE = "startAt";
-    private static final String MAX_RESULTS_ATTRIBUTE = "maxResults";
-    private static final int MAX_JQL_LENGTH_FOR_HTTP_GET = 500;
-    private static final String JQL_ATTRIBUTE = "jql";
     private static final String FILTER_FAVOURITE_PATH = "filter/favourite";
     private static final String FILTER_PATH_FORMAT = "filter/%s";
     private static final String SEARCH_URI_PREFIX = "search";
-    private static final String EXPAND_ATTRIBUTE = "expand";
-    private static final String FIELDS_ATTRIBUTE = "fields";
+    protected static final String MAX_RESULTS_ATTRIBUTE = "maxResults";
+    protected static final int MAX_JQL_LENGTH_FOR_HTTP_GET = 500;
+    protected static final String JQL_ATTRIBUTE = "jql";
+    protected static final String EXPAND_ATTRIBUTE = "expand";
+    protected static final String FIELDS_ATTRIBUTE = "fields";
 
     private final SearchResultJsonParser searchResultJsonParser = new SearchResultJsonParser();
     private final FilterJsonParser filterJsonParser = new FilterJsonParser();
@@ -95,7 +96,23 @@ public class AsynchronousSearchRestClient extends AbstractAsynchronousRestClient
         }
     }
 
-    private Promise<SearchResult> searchJqlImplGet(@Nullable Integer maxResults, @Nullable Integer startAt, Iterable<String> expandosValues, String jql, @Nullable Set<String> fields) {
+    @Override
+    public Promise<SearchResult> enhancedSearchJql(@Nullable String jql) {
+        throw new UnsupportedOperationException("This search API is not supported in DC. Please use searchJql for DC");
+    }
+
+    @Override
+    public Promise<SearchResult> enhancedSearchJql(@Nullable String jql, @Nullable Integer maxResults, @Nullable String nextPageToken, @Nullable Set<String> fields, @Nullable Set<Integer> reconcileIssues) {
+        throw new UnsupportedOperationException("This search API is not supported in DC. Please use searchJql for DC");
+    }
+
+    @Override
+    public Promise<TotalCount> totalCount(String jql) {
+        throw new UnsupportedOperationException("This search API is not supported in DC.");
+    }
+
+
+    protected Promise<SearchResult> searchJqlImplGet(@Nullable Integer maxResults, @Nullable Integer startAt, Iterable<String> expandosValues, String jql, @Nullable Set<String> fields) {
         final UriBuilder uriBuilder = UriBuilder.fromUri(searchUri)
                 .queryParam(JQL_ATTRIBUTE, jql)
                 .queryParam(EXPAND_ATTRIBUTE, Joiner.on(",").join(expandosValues));
@@ -105,11 +122,10 @@ public class AsynchronousSearchRestClient extends AbstractAsynchronousRestClient
         }
         addOptionalQueryParam(uriBuilder, MAX_RESULTS_ATTRIBUTE, maxResults);
         addOptionalQueryParam(uriBuilder, START_AT_ATTRIBUTE, startAt);
-
         return getAndParse(uriBuilder.build(), searchResultJsonParser);
     }
 
-    private void addOptionalQueryParam(final UriBuilder uriBuilder, final String key, final Object... values) {
+    protected void addOptionalQueryParam(final UriBuilder uriBuilder, final String key, final Object... values) {
         if (values != null && values.length > 0 && values[0] != null) {
             uriBuilder.queryParam(key, values);
         }
@@ -117,7 +133,6 @@ public class AsynchronousSearchRestClient extends AbstractAsynchronousRestClient
 
     private Promise<SearchResult> searchJqlImplPost(@Nullable Integer maxResults, @Nullable Integer startAt, Iterable<String> expandosValues, String jql, @Nullable Set<String> fields) {
         final JSONObject postEntity = new JSONObject();
-
         try {
             postEntity.put(JQL_ATTRIBUTE, jql)
                     .put(EXPAND_ATTRIBUTE, ImmutableList.copyOf(expandosValues))

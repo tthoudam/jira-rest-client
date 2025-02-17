@@ -17,8 +17,12 @@
 package com.atlassian.jira.rest.client.api.domain.util;
 
 import java.net.URI;
+import java.util.List;
 
 public class UriUtil {
+
+    private static final List<String> CLOUD_DOMAINS = List.of("atlassian.net", "jira.com");
+    private static final List<String> DC_DOMAINS = List.of("localhost");
 
     public static URI path(final URI uri, final String path) {
         final String uriString = uri.toString();
@@ -28,5 +32,11 @@ public class UriUtil {
         }
         sb.append(path.startsWith("/") ? path.substring(1) : path);
         return URI.create(sb.toString());
+    }
+
+    public static boolean isURICloud(URI uri) {
+        String host = uri.getHost().toLowerCase();
+        return CLOUD_DOMAINS.stream().anyMatch(host::contains) &&
+                DC_DOMAINS.stream().noneMatch(host::contains);
     }
 }

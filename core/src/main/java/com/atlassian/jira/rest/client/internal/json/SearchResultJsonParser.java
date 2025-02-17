@@ -32,15 +32,17 @@ public class SearchResultJsonParser implements JsonObjectParser<SearchResult> {
         final int maxResults = json.getInt("maxResults");
         final int total = json.getInt("total");
         final JSONArray issuesJsonArray = json.getJSONArray("issues");
+        final Iterable<Issue> issues = parseIssues(json,issuesJsonArray);
+        return new SearchResult(startAt, maxResults, total, issues);
+    }
 
-        final Iterable<Issue> issues;
+    protected Iterable<Issue> parseIssues(JSONObject json, JSONArray issuesJsonArray) throws JSONException {
         if (issuesJsonArray.length() > 0) {
             final IssueJsonParser issueParser = new IssueJsonParser(json.getJSONObject("names"), json.getJSONObject("schema"));
             final GenericJsonArrayParser<Issue> issuesParser = GenericJsonArrayParser.create(issueParser);
-            issues = issuesParser.parse(issuesJsonArray);
+            return issuesParser.parse(issuesJsonArray);
         } else {
-            issues = Collections.emptyList();
+            return Collections.emptyList();
         }
-        return new SearchResult(startAt, maxResults, total, issues);
     }
 }
