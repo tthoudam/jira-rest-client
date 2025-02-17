@@ -28,6 +28,7 @@ import com.atlassian.jira.rest.client.api.SearchRestClient;
 import com.atlassian.jira.rest.client.api.SessionRestClient;
 import com.atlassian.jira.rest.client.api.UserRestClient;
 import com.atlassian.jira.rest.client.api.VersionRestClient;
+import com.atlassian.jira.rest.client.api.domain.util.UriUtil;
 
 import javax.ws.rs.core.UriBuilder;
 import java.io.IOException;
@@ -55,6 +56,10 @@ public class AsynchronousJiraRestClient implements JiraRestClient {
     private final AuditRestClient auditRestClient;
 
     public AsynchronousJiraRestClient(final URI serverUri, final DisposableHttpClient httpClient) {
+        this(serverUri, httpClient, UriUtil.isURICloud(serverUri));
+    }
+
+    public AsynchronousJiraRestClient(final URI serverUri, final DisposableHttpClient httpClient, boolean isCloudVersion) {
         final URI baseUri = UriBuilder.fromUri(serverUri).path("/rest/api/latest").build();
 
         this.httpClient = httpClient;
@@ -65,7 +70,7 @@ public class AsynchronousJiraRestClient implements JiraRestClient {
         groupRestClient  = new AsynchronousGroupRestClient(baseUri, httpClient);
         projectRestClient = new AsynchronousProjectRestClient(baseUri, httpClient);
         componentRestClient = new AsynchronousComponentRestClient(baseUri, httpClient);
-        searchRestClient = new AsynchronousSearchRestClient(baseUri, httpClient);
+        searchRestClient = isCloudVersion? new AsynchronousCloudSearchRestClient(baseUri, httpClient):new AsynchronousSearchRestClient(baseUri, httpClient);
         versionRestClient = new AsynchronousVersionRestClient(baseUri, httpClient);
         projectRolesRestClient = new AsynchronousProjectRolesRestClient(serverUri, httpClient);
         myPermissionsRestClient = new AsynchronousMyPermissionsRestClient(baseUri, httpClient);
