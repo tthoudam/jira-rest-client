@@ -33,8 +33,8 @@ import com.atlassian.jira.webtests.util.LocalTestEnvironmentData;
 import org.junit.After;
 import org.junit.Before;
 
-import javax.inject.Inject;
-import javax.ws.rs.core.UriBuilder;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.core.UriBuilder;
 import java.net.URI;
 import java.net.URISyntaxException;
 

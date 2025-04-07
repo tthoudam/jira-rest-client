@@ -34,8 +34,8 @@ import com.atlassian.jira.rest.client.internal.json.ResolutionJsonParser;
 import com.atlassian.jira.rest.client.internal.json.ServerInfoJsonParser;
 import com.atlassian.jira.rest.client.internal.json.StatusJsonParser;
 import io.atlassian.util.concurrent.Promise;
+import jakarta.ws.rs.core.UriBuilder;
 
-import javax.ws.rs.core.UriBuilder;
 import java.net.URI;
 
 /**

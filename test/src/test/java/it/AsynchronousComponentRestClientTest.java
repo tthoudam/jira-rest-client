@@ -29,7 +29,7 @@ import com.google.common.collect.Iterables;
 import org.junit.Before;
 import org.junit.Test;
 
-import javax.ws.rs.core.Response;
+import jakarta.ws.rs.core.Response;
 
 import static com.atlassian.jira.rest.client.api.domain.EntityHelper.findEntityByName;
 import static org.hamcrest.collection.IsIterableContainingInAnyOrder.containsInAnyOrder;

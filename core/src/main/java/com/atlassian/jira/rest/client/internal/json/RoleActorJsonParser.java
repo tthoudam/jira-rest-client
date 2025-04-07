@@ -19,9 +19,8 @@ import com.atlassian.jira.rest.client.api.domain.RoleActor;
 import org.codehaus.jettison.json.JSONException;
 import org.codehaus.jettison.json.JSONObject;
 
-import javax.ws.rs.core.UriBuilder;
+import jakarta.ws.rs.core.UriBuilder;
 import java.net.URI;
-
 
 public class RoleActorJsonParser implements JsonObjectParser<RoleActor> {
 

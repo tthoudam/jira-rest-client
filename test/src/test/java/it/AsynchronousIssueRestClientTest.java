@@ -46,6 +46,7 @@ import com.google.common.base.Function;
 import com.google.common.base.Predicate;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Iterables;
+import jakarta.ws.rs.core.Response;
 import org.apache.commons.io.IOUtils;
 import org.joda.time.DateTime;
 import org.junit.Assert;
@@ -55,12 +56,7 @@ import org.junit.Test;
 import org.junit.rules.ExpectedException;
 
 import javax.annotation.Nullable;
-import javax.ws.rs.core.Response;
-import java.io.ByteArrayInputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.text.NumberFormat;
@@ -71,19 +67,10 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.StreamSupport;
 
-import static com.atlassian.jira.rest.client.IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID;
-import static com.atlassian.jira.rest.client.IntegrationTestUtil.NUMERIC_CUSTOMFIELD_TYPE;
-import static com.atlassian.jira.rest.client.IntegrationTestUtil.NUMERIC_CUSTOMFIELD_TYPE_V5;
-import static com.atlassian.jira.rest.client.IntegrationTestUtil.TESTING_JIRA_5_OR_NEWER;
-import static com.atlassian.jira.rest.client.IntegrationTestUtil.TEXT_CUSTOMFIELD_ID;
 import static com.atlassian.jira.rest.client.IntegrationTestUtil.USER2;
 import static com.atlassian.jira.rest.client.TestUtil.assertErrorCode;
 import static com.atlassian.jira.rest.client.TestUtil.assertExpectedErrorCollection;
 import static com.atlassian.jira.rest.client.internal.ServerVersionConstants.BN_JIRA_4_3;
-import static com.atlassian.jira.rest.client.internal.json.TestConstants.ADMIN_PASSWORD;
-import static com.atlassian.jira.rest.client.internal.json.TestConstants.ADMIN_USERNAME;
-import static com.atlassian.jira.rest.client.internal.json.TestConstants.USER1_USERNAME;
-import static com.atlassian.jira.rest.client.internal.json.TestConstants.USER2_USERNAME;
 import static com.atlassian.jira.rest.client.test.matchers.RestClientExceptionMatchers.rceWithSingleError;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasItem;
@@ -118,9 +105,9 @@ public class AsynchronousIssueRestClientTest extends AbstractAsynchronousRestCli
         final double newValue = 123.45;
         final FieldInput fieldInput;
         if (IntegrationTestUtil.TESTING_JIRA_5_OR_NEWER) {
-            fieldInput = new FieldInput(NUMERIC_CUSTOMFIELD_ID, newValue);
+            fieldInput = new FieldInput(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID, newValue);
         } else {
-            fieldInput = new FieldInput(NUMERIC_CUSTOMFIELD_ID, NumberFormat.getNumberInstance(new Locale("pl"))
+            fieldInput = new FieldInput(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID, NumberFormat.getNumberInstance(new Locale("pl"))
                     .format(newValue));
         }
         assertTransitionWithNumericCustomField(fieldInput, newValue);
@@ -130,7 +117,7 @@ public class AsynchronousIssueRestClientTest extends AbstractAsynchronousRestCli
     public void testTransitionWithNumericCustomFieldEnglishLocale() throws Exception {
         setUser1();
         final double newValue = 123.45;
-        final FieldInput fieldInput = new FieldInput(NUMERIC_CUSTOMFIELD_ID,
+        final FieldInput fieldInput = new FieldInput(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID,
                 NumberFormat.getNumberInstance(new Locale("pl")).format(newValue));
 
         assertErrorCode(Response.Status.BAD_REQUEST, IntegrationTestUtil.TESTING_JIRA_5_OR_NEWER
@@ -141,25 +128,25 @@ public class AsynchronousIssueRestClientTest extends AbstractAsynchronousRestCli
             }
         });
 
-        final FieldInput fieldInput2 = new FieldInput(NUMERIC_CUSTOMFIELD_ID, newValue); // this will be serialized always with "." according to JSL
+        final FieldInput fieldInput2 = new FieldInput(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID, newValue); // this will be serialized always with "." according to JSL
         assertTransitionWithNumericCustomField(fieldInput2, newValue);
     }
 
 
     private void assertTransitionWithNumericCustomField(FieldInput fieldInput, Double expectedValue) {
         final Issue issue = client.getIssueClient().getIssue("TST-1").claim();
-        assertNull(issue.getField(NUMERIC_CUSTOMFIELD_ID).getValue());
+        assertNull(issue.getField(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID).getValue());
         final Iterable<Transition> transitions = client.getIssueClient().getTransitions(issue).claim();
 
         final Transition transitionFound = TestUtil.getTransitionByName(transitions, "Estimate");
         assertNotNull(transitionFound);
         assertTrue(Iterables.contains(transitionFound.getFields(),
-                new Transition.Field(NUMERIC_CUSTOMFIELD_ID, false,
-                        IntegrationTestUtil.TESTING_JIRA_5_OR_NEWER ? NUMERIC_CUSTOMFIELD_TYPE_V5 : NUMERIC_CUSTOMFIELD_TYPE)));
+                new Transition.Field(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID, false,
+                        IntegrationTestUtil.TESTING_JIRA_5_OR_NEWER ? IntegrationTestUtil.NUMERIC_CUSTOMFIELD_TYPE_V5 : IntegrationTestUtil.NUMERIC_CUSTOMFIELD_TYPE)));
         client.getIssueClient().transition(issue, new TransitionInput(transitionFound.getId(), Arrays.asList(fieldInput),
                 Comment.valueOf("My test comment"))).claim();
         final Issue changedIssue = client.getIssueClient().getIssue("TST-1").claim();
-        assertTrue(changedIssue.getField(NUMERIC_CUSTOMFIELD_ID).getValue().equals(expectedValue));
+        assertTrue(changedIssue.getField(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID).getValue().equals(expectedValue));
     }
 
     @Test
@@ -245,30 +232,30 @@ public class AsynchronousIssueRestClientTest extends AbstractAsynchronousRestCli
     @Test
     public void testUpdateField() {
         final Issue issue = client.getIssueClient().getIssue("TST-1").claim();
-        assertNull(issue.getField(NUMERIC_CUSTOMFIELD_ID).getValue());
+        assertNull(issue.getField(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID).getValue());
         final double newValue = 123;
-        final FieldInput fieldInput = new FieldInput(NUMERIC_CUSTOMFIELD_ID, newValue);
+        final FieldInput fieldInput = new FieldInput(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID, newValue);
         client.getIssueClient().updateIssue(issue.getKey(), IssueInput.createWithFields(fieldInput)).claim();
         final Issue changedIssue = client.getIssueClient().getIssue("TST-1").claim();
-        assertEquals(newValue, changedIssue.getField(NUMERIC_CUSTOMFIELD_ID).getValue());
+        assertEquals(newValue, changedIssue.getField(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID).getValue());
     }
 
     @Test
     public void testUpdateMultipleFields() {
         final Issue issue = client.getIssueClient().getIssue("TST-1").claim();
-        assertNull(issue.getField(NUMERIC_CUSTOMFIELD_ID).getValue());
+        assertNull(issue.getField(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID).getValue());
         final double newNumericValue = 123;
         final String newTextValue = "my new text";
 
         final IssueInputBuilder issueInputBuilder = new IssueInputBuilder()
-                .setFieldValue(NUMERIC_CUSTOMFIELD_ID, newNumericValue)
-                .setFieldValue(TEXT_CUSTOMFIELD_ID, newTextValue);
+                .setFieldValue(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID, newNumericValue)
+                .setFieldValue(IntegrationTestUtil.TEXT_CUSTOMFIELD_ID, newTextValue);
 
         client.getIssueClient().updateIssue(issue.getKey(), issueInputBuilder.build()).claim();
         final Issue changedIssue = client.getIssueClient().getIssue("TST-1").claim();
         assertNotNull(changedIssue);
-        assertEquals(newNumericValue, changedIssue.getField(NUMERIC_CUSTOMFIELD_ID).getValue());
-        assertEquals(newTextValue, changedIssue.getField(TEXT_CUSTOMFIELD_ID).getValue());
+        assertEquals(newNumericValue, changedIssue.getField(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID).getValue());
+        assertEquals(newTextValue, changedIssue.getField(IntegrationTestUtil.TEXT_CUSTOMFIELD_ID).getValue());
     }
 
     @Test
@@ -289,46 +276,46 @@ public class AsynchronousIssueRestClientTest extends AbstractAsynchronousRestCli
 
         expectedException.expect(RestClientException.class);
         expectedException.expectMessage(String.format(
-                "Field '%s' cannot be set. It is not on the appropriate screen, or unknown.", NUMERIC_CUSTOMFIELD_ID));
-        final FieldInput fieldInput = new FieldInput(NUMERIC_CUSTOMFIELD_ID, 1.23d);
+                "Field '%s' cannot be set. It is not on the appropriate screen, or unknown.", IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID));
+        final FieldInput fieldInput = new FieldInput(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID, 1.23d);
         client.getIssueClient().updateIssue("TST-1", IssueInput.createWithFields(fieldInput)).claim();
     }
 
     @Test
     public void testTransitionWithNumericCustomFieldAndInteger() throws Exception {
         final Issue issue = client.getIssueClient().getIssue("TST-1").claim();
-        assertNull(issue.getField(NUMERIC_CUSTOMFIELD_ID).getValue());
+        assertNull(issue.getField(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID).getValue());
         final Iterable<Transition> transitions = client.getIssueClient().getTransitions(issue).claim();
         final Transition transitionFound = TestUtil.getTransitionByName(transitions, "Estimate");
 
         assertNotNull(transitionFound);
         assertTrue(Iterables.contains(transitionFound.getFields(),
-                new Transition.Field(NUMERIC_CUSTOMFIELD_ID, false,
-                        IntegrationTestUtil.TESTING_JIRA_5_OR_NEWER ? NUMERIC_CUSTOMFIELD_TYPE_V5 : NUMERIC_CUSTOMFIELD_TYPE)));
+                new Transition.Field(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID, false,
+                        IntegrationTestUtil.TESTING_JIRA_5_OR_NEWER ? IntegrationTestUtil.NUMERIC_CUSTOMFIELD_TYPE_V5 : IntegrationTestUtil.NUMERIC_CUSTOMFIELD_TYPE)));
         final double newValue = 123;
-        final FieldInput fieldInput = new FieldInput(NUMERIC_CUSTOMFIELD_ID, newValue);
+        final FieldInput fieldInput = new FieldInput(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID, newValue);
         client.getIssueClient().transition(issue.getTransitionsUri(), new TransitionInput(transitionFound.getId(), Arrays
                 .asList(fieldInput),
                 Comment.valueOf("My test comment"))).claim();
         final Issue changedIssue = client.getIssueClient().getIssue("TST-1").claim();
-        assertEquals(newValue, changedIssue.getField(NUMERIC_CUSTOMFIELD_ID).getValue());
+        assertEquals(newValue, changedIssue.getField(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID).getValue());
     }
 
     @Test
     public void testTransitionWithInvalidNumericField() throws Exception {
         final Issue issue = client.getIssueClient().getIssue("TST-1").claim();
-        assertNull(issue.getField(NUMERIC_CUSTOMFIELD_ID).getValue());
+        assertNull(issue.getField(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID).getValue());
         final Iterable<Transition> transitions = client.getIssueClient().getTransitions(issue).claim();
         final Transition transitionFound = TestUtil.getTransitionByName(transitions, "Estimate");
 
         assertNotNull(transitionFound);
         assertTrue(Iterables.contains(transitionFound.getFields(),
-                new Transition.Field(NUMERIC_CUSTOMFIELD_ID, false,
-                        TESTING_JIRA_5_OR_NEWER ? NUMERIC_CUSTOMFIELD_TYPE_V5 : NUMERIC_CUSTOMFIELD_TYPE)));
-        final FieldInput fieldInput = new FieldInput(NUMERIC_CUSTOMFIELD_ID, "]432jl");
+                new Transition.Field(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID, false,
+                        IntegrationTestUtil.TESTING_JIRA_5_OR_NEWER ? IntegrationTestUtil.NUMERIC_CUSTOMFIELD_TYPE_V5 : IntegrationTestUtil.NUMERIC_CUSTOMFIELD_TYPE)));
+        final FieldInput fieldInput = new FieldInput(IntegrationTestUtil.NUMERIC_CUSTOMFIELD_ID, "]432jl");
         // warning: Polish language here - I am asserting if the messages are indeed localized
         // since 5.0 messages are changed and not localized
-        assertErrorCode(Response.Status.BAD_REQUEST, TESTING_JIRA_5_OR_NEWER
+        assertErrorCode(Response.Status.BAD_REQUEST, IntegrationTestUtil.TESTING_JIRA_5_OR_NEWER
                 ? "Operation value must be a number" : "']432jl' nie jest prawid\u0142ow\u0105 liczb\u0105", new Runnable() {
             @Override
             public void run() {
@@ -464,7 +451,7 @@ public class AsynchronousIssueRestClientTest extends AbstractAsynchronousRestCli
         assertTrue(issue.getVotes().hasVoted());
         assertEquals(1, issue.getVotes().getVotes());
 
-        setClient(ADMIN_USERNAME, ADMIN_PASSWORD);
+        setClient(TestConstants.ADMIN_USERNAME, TestConstants.ADMIN_PASSWORD);
         client.getIssueClient().vote(issue.getVotesUri()).claim();
         issue = client.getIssueClient().getIssue(issueKey).claim();
         assertTrue(issue.getVotes().hasVoted());
@@ -509,7 +496,7 @@ public class AsynchronousIssueRestClientTest extends AbstractAsynchronousRestCli
                 "User 'wseliga' is not allowed to remove watchers from issue 'TST-1'", new Runnable() {
                     @Override
                     public void run() {
-                        issueClient2.removeWatcher(issue1.getWatchers().getSelf(), ADMIN_USERNAME).claim();
+                        issueClient2.removeWatcher(issue1.getWatchers().getSelf(), TestConstants.ADMIN_USERNAME).claim();
                     }
                 });
     }
@@ -532,18 +519,18 @@ public class AsynchronousIssueRestClientTest extends AbstractAsynchronousRestCli
     public void testAddWatcherUnauthorized() {
         final IssueRestClient issueClient = client.getIssueClient();
         final Issue issue1 = issueClient.getIssue("TST-1").claim();
-        issueClient.addWatcher(issue1.getWatchers().getSelf(), USER1_USERNAME).claim();
+        issueClient.addWatcher(issue1.getWatchers().getSelf(), TestConstants.USER1_USERNAME).claim();
         assertThat(client.getIssueClient().getWatchers(issue1.getWatchers().getSelf()).claim()
                 .getUsers(), hasItem(IntegrationTestUtil.USER1));
 
         setUser1();
         assertTrue(client.getIssueClient().getIssue("TST-1").claim().getWatchers().isWatching());
-        String expectedErrorMsg = isJraDev3516Fixed() ? ("User '" + USER1_USERNAME
+        String expectedErrorMsg = isJraDev3516Fixed() ? ("User '" + TestConstants.USER1_USERNAME
                 + "' is not allowed to add watchers to issue 'TST-1'") : null;
         assertErrorCode(Response.Status.UNAUTHORIZED, expectedErrorMsg, new Runnable() {
             @Override
             public void run() {
-                client.getIssueClient().addWatcher(issue1.getWatchers().getSelf(), ADMIN_USERNAME).claim();
+                client.getIssueClient().addWatcher(issue1.getWatchers().getSelf(), TestConstants.ADMIN_USERNAME).claim();
             }
         });
     }
@@ -560,10 +547,10 @@ public class AsynchronousIssueRestClientTest extends AbstractAsynchronousRestCli
         final String expectedErrorMessage;
 
         if (isJira5xOrNewer()) {
-            expectedErrorMessage = "The user \"" + USER2_USERNAME + "\" does not have permission to view this issue."
+            expectedErrorMessage = "The user \"" + TestConstants.USER2_USERNAME + "\" does not have permission to view this issue."
                     + " This user will not be added to the watch list.";
         } else if (isJira43xOrNewer()) {
-            expectedErrorMessage = "User '" + ADMIN_USERNAME + "' is not allowed to add watchers to issue '" + issueKey + "'";
+            expectedErrorMessage = "User '" + TestConstants.ADMIN_USERNAME + "' is not allowed to add watchers to issue '" + issueKey + "'";
         } else {
             expectedErrorMessage = "com.sun.jersey.api.client.UniformInterfaceException: Client response status: 401";
         }
@@ -572,7 +559,7 @@ public class AsynchronousIssueRestClientTest extends AbstractAsynchronousRestCli
                 new Runnable() {
                     @Override
                     public void run() {
-                        issueClient.addWatcher(issue1.getWatchers().getSelf(), USER2_USERNAME).claim();
+                        issueClient.addWatcher(issue1.getWatchers().getSelf(), TestConstants.USER2_USERNAME).claim();
                     }
                 });
     }
