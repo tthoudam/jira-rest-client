@@ -20,8 +20,8 @@ import com.atlassian.jira.rest.client.api.domain.Filter;
 import com.atlassian.jira.rest.client.api.domain.SearchResult;
 import com.atlassian.jira.rest.client.api.domain.TotalCount;
 import io.atlassian.util.concurrent.Promise;
+import jakarta.annotation.Nullable;
 
-import javax.annotation.Nullable;
 import java.net.URI;
 import java.util.Set;
 

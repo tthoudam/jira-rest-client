@@ -17,8 +17,7 @@
 package com.atlassian.jira.rest.client.api.domain.input;
 
 import com.atlassian.jira.rest.client.api.domain.AssigneeType;
-
-import javax.annotation.Nullable;
+import jakarta.annotation.Nullable;
 
 /**
  * Details about project component to be created or updated;

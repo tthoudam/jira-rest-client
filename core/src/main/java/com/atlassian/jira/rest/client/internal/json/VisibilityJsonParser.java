@@ -17,10 +17,9 @@
 package com.atlassian.jira.rest.client.internal.json;
 
 import com.atlassian.jira.rest.client.api.domain.Visibility;
+import jakarta.annotation.Nullable;
 import org.codehaus.jettison.json.JSONException;
 import org.codehaus.jettison.json.JSONObject;
-
-import javax.annotation.Nullable;
 
 public class VisibilityJsonParser implements JsonObjectParser<Visibility> {
     private static final String ROLE_TYPE = "ROLE";

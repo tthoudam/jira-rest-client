@@ -18,8 +18,7 @@ package com.atlassian.jira.rest.client.api;
 
 import com.atlassian.jira.rest.client.api.domain.Group;
 import io.atlassian.util.concurrent.Promise;
-
-import javax.annotation.Nullable;
+import jakarta.annotation.Nullable;
 
 /**
  * The com.atlassian.jira.rest.client.api handling group resources.

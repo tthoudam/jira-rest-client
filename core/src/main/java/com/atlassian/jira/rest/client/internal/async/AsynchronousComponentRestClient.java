@@ -24,11 +24,11 @@ import com.atlassian.jira.rest.client.internal.json.ComponentJsonParser;
 import com.atlassian.jira.rest.client.internal.json.JsonObjectParser;
 import com.atlassian.jira.rest.client.internal.json.gen.ComponentInputWithProjectKeyJsonGenerator;
 import io.atlassian.util.concurrent.Promise;
+import jakarta.annotation.Nullable;
 import jakarta.ws.rs.core.UriBuilder;
 import org.codehaus.jettison.json.JSONException;
 import org.codehaus.jettison.json.JSONObject;
 
-import javax.annotation.Nullable;
 import java.net.URI;
 
 /**

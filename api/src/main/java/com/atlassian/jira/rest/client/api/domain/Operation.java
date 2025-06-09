@@ -17,8 +17,7 @@
 package com.atlassian.jira.rest.client.api.domain;
 
 import com.google.common.base.Optional;
-
-import javax.annotation.Nullable;
+import jakarta.annotation.Nullable;
 
 public interface Operation {
     /**

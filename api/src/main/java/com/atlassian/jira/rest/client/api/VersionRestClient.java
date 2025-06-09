@@ -21,8 +21,8 @@ import com.atlassian.jira.rest.client.api.domain.VersionRelatedIssuesCount;
 import com.atlassian.jira.rest.client.api.domain.input.VersionInput;
 import com.atlassian.jira.rest.client.api.domain.input.VersionPosition;
 import io.atlassian.util.concurrent.Promise;
+import jakarta.annotation.Nullable;
 
-import javax.annotation.Nullable;
 import java.net.URI;
 
 /**

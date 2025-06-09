@@ -28,11 +28,11 @@ import com.atlassian.jira.rest.client.internal.json.gen.JsonGenerator;
 import com.atlassian.jira.rest.client.internal.json.gen.VersionInputJsonGenerator;
 import com.atlassian.jira.rest.client.internal.json.gen.VersionPositionInputGenerator;
 import io.atlassian.util.concurrent.Promise;
+import jakarta.annotation.Nullable;
 import jakarta.ws.rs.core.UriBuilder;
 import org.codehaus.jettison.json.JSONException;
 import org.codehaus.jettison.json.JSONObject;
 
-import javax.annotation.Nullable;
 import java.net.URI;
 
 /**

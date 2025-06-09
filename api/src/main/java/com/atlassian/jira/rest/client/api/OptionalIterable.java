@@ -1,6 +1,7 @@
 package com.atlassian.jira.rest.client.api;
 
-import javax.annotation.Nullable;
+import jakarta.annotation.Nullable;
+
 import java.util.Collections;
 import java.util.Iterator;
 

@@ -48,7 +48,7 @@
         <jira.data.version>${jira.version}</jira.data.version>
         <jira.test-lib.version>${jira.version}</jira.test-lib.version>
         <amps.version>9.3.0</amps.version>
-        <testkit.version>11.0.1-jakarta-m001-a9d66b53-feature_jakarta</testkit.version>
+        <testkit.version>11.0.4</testkit.version>
         <jdkLevel>21</jdkLevel>
         <requireJavaVersion>21</requireJavaVersion>
     </properties>

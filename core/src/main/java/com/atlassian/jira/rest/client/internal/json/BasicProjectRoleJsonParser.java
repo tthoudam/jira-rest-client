@@ -20,10 +20,10 @@ import com.atlassian.jira.rest.client.api.domain.BasicProjectRole;
 import com.google.common.base.Function;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Iterators;
+import jakarta.annotation.Nullable;
 import org.codehaus.jettison.json.JSONException;
 import org.codehaus.jettison.json.JSONObject;
 
-import javax.annotation.Nullable;
 import java.util.Collection;
 
 public class BasicProjectRoleJsonParser implements JsonObjectParser<Collection<BasicProjectRole>> {

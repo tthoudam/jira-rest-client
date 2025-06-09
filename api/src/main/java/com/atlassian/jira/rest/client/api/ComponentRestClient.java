@@ -19,8 +19,8 @@ package com.atlassian.jira.rest.client.api;
 import com.atlassian.jira.rest.client.api.domain.Component;
 import com.atlassian.jira.rest.client.api.domain.input.ComponentInput;
 import io.atlassian.util.concurrent.Promise;
+import jakarta.annotation.Nullable;
 
-import javax.annotation.Nullable;
 import java.net.URI;
 
 /**

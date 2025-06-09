@@ -20,9 +20,9 @@ import com.atlassian.jira.rest.client.api.domain.BasicUser;
 import com.atlassian.jira.rest.client.api.domain.Visibility;
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Objects;
+import jakarta.annotation.Nullable;
 import org.joda.time.DateTime;
 
-import javax.annotation.Nullable;
 import java.net.URI;
 
 /**

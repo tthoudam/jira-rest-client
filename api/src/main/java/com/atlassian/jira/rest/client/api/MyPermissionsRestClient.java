@@ -18,8 +18,7 @@ package com.atlassian.jira.rest.client.api;
 import com.atlassian.jira.rest.client.api.domain.Permissions;
 import com.atlassian.jira.rest.client.api.domain.input.MyPermissionsInput;
 import io.atlassian.util.concurrent.Promise;
-
-import javax.annotation.Nullable;
+import jakarta.annotation.Nullable;
 
 public interface MyPermissionsRestClient {
     /**
