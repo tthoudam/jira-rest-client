@@ -19,9 +19,9 @@ package com.atlassian.jira.rest.client.api.domain;
 import com.atlassian.jira.rest.client.api.ExpandableResource;
 import com.atlassian.jira.rest.client.api.domain.util.UriUtil;
 import com.google.common.base.MoreObjects;
+import jakarta.annotation.Nullable;
 import org.joda.time.DateTime;
 
-import javax.annotation.Nullable;
 import java.net.URI;
 import java.util.Collection;
 import java.util.Set;

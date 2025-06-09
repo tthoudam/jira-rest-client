@@ -18,9 +18,8 @@ package com.atlassian.jira.rest.client.api.domain.input;
 
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Objects;
+import jakarta.annotation.Nullable;
 import org.joda.time.DateTime;
-
-import javax.annotation.Nullable;
 
 /**
  * Input data describing details of a project version to create.

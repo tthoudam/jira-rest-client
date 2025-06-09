@@ -6,12 +6,12 @@ import com.atlassian.jira.rest.client.api.domain.TotalCount;
 import com.atlassian.jira.rest.client.internal.json.EnhancedSearchResultJsonParser;
 import com.atlassian.jira.rest.client.internal.json.TotalCountJsonParser;
 import io.atlassian.util.concurrent.Promise;
+import jakarta.annotation.Nullable;
+import jakarta.ws.rs.core.UriBuilder;
 import org.apache.commons.lang3.StringUtils;
 import org.codehaus.jettison.json.JSONException;
 import org.codehaus.jettison.json.JSONObject;
 
-import javax.annotation.Nullable;
-import javax.ws.rs.core.UriBuilder;
 import java.net.URI;
 import java.util.Set;
 

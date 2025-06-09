@@ -18,8 +18,8 @@ package com.atlassian.jira.rest.client.api.domain;
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Objects;
 import com.google.common.collect.Maps;
+import jakarta.annotation.Nullable;
 
-import javax.annotation.Nullable;
 import java.util.Map;
 
 public class Permissions {

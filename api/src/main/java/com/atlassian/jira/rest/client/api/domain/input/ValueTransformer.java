@@ -17,8 +17,7 @@
 package com.atlassian.jira.rest.client.api.domain.input;
 
 import com.google.common.base.Function;
-
-import javax.annotation.Nullable;
+import jakarta.annotation.Nullable;
 
 /**
  * Implement this interface if you want to provide your own value transformer to ValueTransformerManager.

@@ -20,8 +20,7 @@ import com.atlassian.jira.rest.client.api.NamedEntity;
 import com.google.common.base.Function;
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Objects;
-
-import javax.annotation.Nullable;
+import jakarta.annotation.Nullable;
 
 public class Permission implements NamedEntity, IdentifiableEntity<Integer> {
     private final Integer id;

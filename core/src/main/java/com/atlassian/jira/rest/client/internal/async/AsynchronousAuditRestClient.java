@@ -9,9 +9,9 @@ import com.atlassian.jira.rest.client.internal.json.AuditRecordsJsonParser;
 import com.atlassian.jira.rest.client.internal.json.JsonParseUtil;
 import com.atlassian.jira.rest.client.internal.json.gen.AuditRecordInputJsonGenerator;
 import io.atlassian.util.concurrent.Promise;
+import jakarta.annotation.Nonnull;
+import jakarta.ws.rs.core.UriBuilder;
 
-import javax.annotation.Nonnull;
-import javax.ws.rs.core.UriBuilder;
 import java.net.URI;
 
 /**

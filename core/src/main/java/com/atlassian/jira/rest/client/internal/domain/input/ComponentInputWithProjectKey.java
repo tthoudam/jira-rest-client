@@ -18,8 +18,7 @@ package com.atlassian.jira.rest.client.internal.domain.input;
 
 import com.atlassian.jira.rest.client.api.domain.AssigneeType;
 import com.atlassian.jira.rest.client.api.domain.input.ComponentInput;
-
-import javax.annotation.Nullable;
+import jakarta.annotation.Nullable;
 
 /*
  * JIRA REST API awfully treats components as top level resources and require users to additionally provide project key;

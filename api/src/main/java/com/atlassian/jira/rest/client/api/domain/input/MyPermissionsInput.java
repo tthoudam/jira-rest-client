@@ -18,9 +18,7 @@ package com.atlassian.jira.rest.client.api.domain.input;
 
 import com.atlassian.jira.rest.client.api.MyPermissionsRestClient;
 import com.google.common.base.MoreObjects;
-import com.google.common.base.Objects;
-
-import javax.annotation.Nullable;
+import jakarta.annotation.Nullable;
 
 /**
  * Permissions context for {@link MyPermissionsRestClient}

@@ -30,12 +30,12 @@ import com.atlassian.jira.rest.client.internal.json.TestConstants;
 import com.google.common.base.Function;
 import com.google.common.base.Predicate;
 import com.google.common.collect.Iterables;
+import jakarta.annotation.Nullable;
+import jakarta.ws.rs.core.Response;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 
-import javax.annotation.Nullable;
-import javax.ws.rs.core.Response;
 import java.net.URISyntaxException;
 import java.util.Iterator;
 

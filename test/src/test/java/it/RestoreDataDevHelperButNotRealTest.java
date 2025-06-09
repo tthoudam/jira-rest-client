@@ -4,12 +4,9 @@ import com.atlassian.jira.functest.framework.Administration;
 import com.atlassian.jira.functest.framework.BaseJiraFuncTest;
 import com.atlassian.jira.rest.client.IntegrationTestUtil;
 import com.atlassian.jira.rest.client.internal.json.TestConstants;
-import com.atlassian.jira.testkit.client.Backdoor;
-import com.atlassian.jira.testkit.client.util.TestKitLocalEnvironmentData;
+import jakarta.inject.Inject;
 import org.junit.Ignore;
 import org.junit.Test;
-
-import javax.inject.Inject;
 
 public class RestoreDataDevHelperButNotRealTest extends BaseJiraFuncTest {
 

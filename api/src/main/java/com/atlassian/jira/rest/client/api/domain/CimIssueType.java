@@ -20,8 +20,8 @@ import com.atlassian.jira.rest.client.api.GetCreateIssueMetadataOptions;
 import com.atlassian.jira.rest.client.api.IssueRestClient;
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Objects;
+import jakarta.annotation.Nullable;
 
-import javax.annotation.Nullable;
 import java.net.URI;
 import java.util.Map;
 

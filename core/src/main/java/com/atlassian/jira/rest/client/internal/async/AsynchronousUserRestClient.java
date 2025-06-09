@@ -23,9 +23,9 @@ import com.atlassian.jira.rest.client.internal.json.UserJsonParser;
 import com.atlassian.jira.rest.client.internal.json.UsersJsonParser;
 import com.atlassian.jira.rest.client.internal.json.gen.UserInputJsonGenerator;
 import io.atlassian.util.concurrent.Promise;
+import jakarta.annotation.Nullable;
+import jakarta.ws.rs.core.UriBuilder;
 
-import javax.annotation.Nullable;
-import javax.ws.rs.core.UriBuilder;
 import java.net.URI;
 
 /**

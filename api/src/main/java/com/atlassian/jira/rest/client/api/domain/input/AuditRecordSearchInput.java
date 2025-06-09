@@ -1,8 +1,7 @@
 package com.atlassian.jira.rest.client.api.domain.input;
 
+import jakarta.annotation.Nullable;
 import org.joda.time.DateTime;
-
-import javax.annotation.Nullable;
 
 /**
  * Input data for searching audit records
