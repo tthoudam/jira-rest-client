@@ -3,8 +3,8 @@ package com.atlassian.jira.rest.client;
 import com.atlassian.jira.rest.client.internal.async.AsynchronousEmailRestClient;
 import org.junit.Test;
 
-import javax.mail.Session;
-import javax.mail.internet.MimeMessage;
+import jakarta.mail.Session;
+import jakarta.mail.internet.MimeMessage;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.nio.charset.Charset;
@@ -21,7 +21,7 @@ public class EmailProtocolEncodingTest {
         String subject = "flowers";
         String s = AsynchronousEmailRestClient.constructEmail(dest, subject, body);
         InputStream stream = new ByteArrayInputStream(s.getBytes(Charset.forName("US-ASCII")));
-        javax.mail.Message m = new MimeMessage(Session.getDefaultInstance(new Properties()), stream);
+        jakarta.mail.Message m = new MimeMessage(Session.getDefaultInstance(new Properties()), stream);
 
         assertEquals(subject, m.getSubject());
         assertEquals(body, m.getContent());
