@@ -17,6 +17,7 @@ package com.atlassian.jira.rest.client.internal.async;
 
 import com.atlassian.jira.rest.client.api.AuditRestClient;
 import com.atlassian.jira.rest.client.api.ComponentRestClient;
+import com.atlassian.jira.rest.client.api.EmailRestClient;
 import com.atlassian.jira.rest.client.api.GroupRestClient;
 import com.atlassian.jira.rest.client.api.IssueRestClient;
 import com.atlassian.jira.rest.client.api.JiraRestClient;
@@ -42,6 +43,7 @@ import java.net.URI;
 public class AsynchronousJiraRestClient implements JiraRestClient {
 
     private final IssueRestClient issueRestClient;
+    private final EmailRestClient emailRestClient;
     private final SessionRestClient sessionRestClient;
     private final UserRestClient userRestClient;
     private final GroupRestClient groupRestClient;
@@ -66,6 +68,7 @@ public class AsynchronousJiraRestClient implements JiraRestClient {
         metadataRestClient = new AsynchronousMetadataRestClient(baseUri, httpClient);
         sessionRestClient = new AsynchronousSessionRestClient(serverUri, httpClient);
         issueRestClient = new AsynchronousIssueRestClient(baseUri, httpClient, sessionRestClient, metadataRestClient);
+        emailRestClient = new AsynchronousEmailRestClient(baseUri, httpClient);
         userRestClient = new AsynchronousUserRestClient(baseUri, httpClient);
         groupRestClient  = new AsynchronousGroupRestClient(baseUri, httpClient);
         projectRestClient = new AsynchronousProjectRestClient(baseUri, httpClient);
@@ -80,6 +83,11 @@ public class AsynchronousJiraRestClient implements JiraRestClient {
     @Override
     public IssueRestClient getIssueClient() {
         return issueRestClient;
+    }
+
+    @Override
+    public EmailRestClient getEmailRestClient() {
+        return emailRestClient;
     }
 
     @Override
