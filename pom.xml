@@ -51,6 +51,7 @@
         <testkit.version>11.5.2</testkit.version>
         <jdkLevel>21</jdkLevel>
         <requireJavaVersion>21</requireJavaVersion>
+        <javadoc.version>3.11.2</javadoc.version>
     </properties>
 
     <dependencyManagement>
@@ -70,6 +71,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
+                <version>${javadoc.version}</version>
                 <configuration>
                     <excludePackageNames>com.atlassian.jira.rest.client.internal*</excludePackageNames>
                     <links>
