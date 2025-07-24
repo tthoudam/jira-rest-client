@@ -55,9 +55,9 @@
                             <version>${jira.version}</version>
                         </additionalDependency>
                     </additionalDependencies>
-                    <!--links>
+                    <links>
                         <link>https://docs.atlassian.com/software/jira/docs/api/${jira.version}/</link>
-                    </links-->
+                    </links>
                 </configuration>
             </plugin>
         </plugins>
@@ -76,9 +76,9 @@
                             <version>${jira.version}</version>
                         </additionalDependency>
                     </additionalDependencies>
-                    <!--links>
+                    <links>
                         <link>https://docs.atlassian.com/software/jira/docs/api/${jira.version}/</link>
-                    </links-->
+                    </links>
                 </configuration>
             </plugin>
         </plugins>

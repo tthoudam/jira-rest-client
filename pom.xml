@@ -74,9 +74,9 @@
                 <version>${javadoc.version}</version>
                 <configuration>
                     <excludePackageNames>com.atlassian.jira.rest.client.internal*</excludePackageNames>
-                    <!--links>
+                    <links>
                         <link>https://docs.atlassian.com/software/jira/docs/api/${jira.version}/</link>
-                    </links-->
+                    </links>
                 </configuration>
                 <reportSets>
                     <reportSet>
