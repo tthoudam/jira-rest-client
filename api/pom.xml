@@ -46,6 +46,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
+                <version>${javadoc.version}</version>
                 <configuration>
                     <additionalDependencies>
                         <additionalDependency>
@@ -54,9 +55,9 @@
                             <version>${jira.version}</version>
                         </additionalDependency>
                     </additionalDependencies>
-                    <links>
+                    <!--links>
                         <link>https://docs.atlassian.com/software/jira/docs/api/${jira.version}/</link>
-                    </links>
+                    </links-->
                 </configuration>
             </plugin>
         </plugins>
@@ -66,6 +67,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
+                <version>${javadoc.version}</version>
                 <configuration>
                     <additionalDependencies>
                         <additionalDependency>
@@ -74,9 +76,9 @@
                             <version>${jira.version}</version>
                         </additionalDependency>
                     </additionalDependencies>
-                    <links>
+                    <!--links>
                         <link>https://docs.atlassian.com/software/jira/docs/api/${jira.version}/</link>
-                    </links>
+                    </links-->
                 </configuration>
             </plugin>
         </plugins>
